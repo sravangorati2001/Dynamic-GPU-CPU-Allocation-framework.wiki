@@ -17,7 +17,7 @@ In this task, I focused on creating a network overlay to enable communication be
         
 2.  **Install CNI Plugin:**
     
-    -   Apply a CNI plugin (Calico or Flannel) for network configuration:
+    -   Apply a CNI plugin for network configuration:
         
    
         `kubectl apply -f CNI-plugin.yaml` 
@@ -28,8 +28,8 @@ In this task, I focused on creating a network overlay to enable communication be
         
 
         
-        `kubectl run jupyter1 --image=jupyter/minimal-notebook --nodeName=node1
-        kubectl run jupyter2 --image=jupyter/minimal-notebook --nodeName=node2` 
+        `kubectl run jupyter1 --image=jupyter/minimal-notebook --nodeName=node1`
+        `kubectl run jupyter2 --image=jupyter/minimal-notebook --nodeName=node2` 
         
 4.  **Establish Pod Communication:**
     
