@@ -120,3 +120,11 @@ In this task, I integrated an on-premises system (acting as a master) with a clo
 1.  **Select "Edge Device" in UI:** In the frontend UI on the on-premises system, I selected "Edge Device" from the dropdown. This sends a request to the backend to fetch pod details from the `edge-device` namespace on the edge device.
     
 2.  **Pod Details Displayed:** The pod details (like pod name, status, and resources) from the edge device are displayed in the UI.
+
+Demo: https://drive.google.com/file/d/1QWtbE5GvyD0zRRSA5FEYizCTjPCvu1UU/view?usp=sharing
+
+![image](https://github.com/user-attachments/assets/d54e4fbd-f304-4bd4-b952-1e3a573ad0b8)
+![image](https://github.com/user-attachments/assets/49cf80f8-4bdf-497c-aef7-36cb4db5150a)
+![image](https://github.com/user-attachments/assets/b67faae4-6104-44f8-a366-21f20931ae4b)
+
+
