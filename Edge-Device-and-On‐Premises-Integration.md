@@ -26,94 +26,230 @@ In this task, I integrated an on-premises system (acting as a master) with a clo
     -   Ensuring that the system fetches pods correctly based on the device selected in the dropdown required synchronizing namespaces and contexts between the systems.
 
 
-#### Step-by-Step Instructions
+# Karmada Multi-cluster Management Setup Guide
 
-#### Step 1: Set Up Edge Device
+This guide provides step-by-step instructions for setting up Karmada with multiple Kubernetes clusters, including edge cluster integration.
 
-1.  **Install Docker, Minikube, and kubectl:** On the edge device (cloud VM), I installed Docker, Minikube, and `kubectl` to manage the Kubernetes cluster.
-    
-    Commands:
-    
-    -   Install Docker:
-    
-        
-        `sudo apt-get update
-        sudo apt-get install -y docker.io` 
-        
-    -   Install Minikube:
-        
-        `curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
-        chmod +x minikube
-        sudo mv minikube /usr/local/bin/` 
-        
-    -   Install `kubectl`:
-        
-     
-        
-        `curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-        chmod +x kubectl
-        sudo mv kubectl /usr/local/bin/` 
-        
-2.  **Start Minikube:** Initialize Minikube on the edge device:
-    
+## Prerequisites
+- Ubuntu Linux system (tested on Ubuntu 24.04)
+- Sufficient permissions to install system packages
+- AWS EC2 instances in the same VPC (for multi-cluster setup)
 
-    
-    `minikube start --driver=docker` 
-    
-3.  **Create Namespace on Edge Device:** I created a specific namespace `edge-device` to isolate the resources on the edge device:
-    
+## Architecture Overview
+```
+Karmada Control Plane (Host Cluster)
+    ├── Main Cluster (minikube)
+    ├── Cluster2 (optional)
+    └── Edge Cluster
+```
 
-    
-    `kubectl create namespace edge-device` 
-    
-4.  **Create Pods on Edge Device:** I created two pods on the edge device in the `edge-device` namespace:
-    
+## 1. Host Cluster Setup
 
-    
-    `kubectl run mypod1 --image=nginx --restart=Never --namespace=edge-device
-    kubectl run mypod2 --image=nginx --restart=Never --namespace=edge-device` 
-    
-5.  **Verify Pod Creation:** I checked that the pods were running correctly:
+### 1.1 Install Docker
+```bash
+# Update package list
+sudo apt-get update
 
-    
-    `kubectl get pods --namespace=edge-device` 
-    
+# Install required packages
+sudo apt-get install -y \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    software-properties-common
 
-#### Step 2: Set Up On-Premises System
+# Add Docker's GPG key
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
 
-1.  **Clone the Repository:** On the on-premises system, I cloned the repository for the Dynamic GPU/CPU Allocation Framework:
-    
+# Add Docker repository
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
-    
-    `git clone https://github.com/sravangorati2001/Dynamic-GPU-CPU-Allocation-framework` 
-    
-2.  **Run the Frontend:**
-    
-    -   Navigate to the `frontend` directory and start the frontend:
-        
+# Install Docker
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io
 
-        
-        `cd frontend &&
-        npm install
-        npm run start` 
-        
-    
-    This will start the frontend UI where I can select between "On-premises," "Edge Device," or "Both."
-    
-3.  **Run the Backend:**
-    
-    -   Navigate to the `backend` directory and run the backend server:
-        
+# Configure Docker user permissions
+sudo usermod -aG docker $USER
+sudo systemctl start docker
+sudo systemctl enable docker
 
-        
-        `cd backend &&
-        go run main.go` 
-        
-    
-    The backend server fetches pod details from the on-premises or edge device based on the selection in the UI.
-    
-4.  **Add Server Link for Edge Device:** In the backend, I configured the server to communicate with the edge device and retrieve its pod information. This setup ensures that when "Edge Device" is selected in the UI, the system fetches the pods from the `edge-device` namespace running on the edge device.
-    
+# Log out and log back in for group changes to take effect
+```
+
+### 1.2 Install Required Tools
+```bash
+# Install Minikube
+curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+sudo install minikube-linux-amd64 /usr/local/bin/minikube
+
+# Install kubectl
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+sudo install kubectl /usr/local/bin/kubectl
+
+# Install Karmada CLI
+curl -s https://raw.githubusercontent.com/karmada-io/karmada/master/hack/install-cli.sh | sudo INSTALL_CLI_VERSION=1.8.1 bash
+```
+
+### 1.3 Start Minikube and Initialize Karmada
+```bash
+# Start Minikube
+minikube start --kubernetes-version=v1.24.0 --driver=docker
+
+# Initialize Karmada
+sudo karmadactl init --kubeconfig=$HOME/.kube/config
+
+# Join the main cluster to Karmada
+MEMBER_CLUSTER_NAME=$(cat ~/.kube/config | grep current-context | sed 's/: /\n/g'| sed '1d')
+sudo karmadactl --kubeconfig /etc/karmada/karmada-apiserver.config join ${MEMBER_CLUSTER_NAME} --cluster-kubeconfig=$HOME/.kube/config
+
+# Verify cluster registration
+sudo kubectl --kubeconfig /etc/karmada/karmada-apiserver.config get clusters
+```
+
+## 2. Edge Cluster Setup
+
+### 2.1 Install Required Tools on Edge Instance
+```bash
+# Install Docker (follow section 1.1)
+# Install Minikube and kubectl (follow section 1.2)
+# Install Karmada CLI
+curl -s https://raw.githubusercontent.com/karmada-io/karmada/master/hack/install-cli.sh | sudo INSTALL_CLI_VERSION=1.8.1 bash
+```
+
+### 2.2 Start Edge Cluster
+```bash
+# Start Minikube with API server port
+EDGE_PRIVATE_IP=$(hostname -i | awk '{print $1}')
+minikube start --kubernetes-version=v1.24.0 --driver=docker --apiserver-port=8443
+
+# Start kubectl proxy for Karmada connectivity
+kubectl proxy --port=8443 --address='0.0.0.0' --accept-hosts='.*' &
+```
+
+## 3. Join Edge Cluster to Karmada
+
+### 3.1 On Karmada Host
+```bash
+# Create edge cluster config
+mkdir -p ~/edge-config
+cat <<EOF > ~/edge-config/config
+apiVersion: v1
+kind: Config
+clusters:
+- cluster:
+    server: http://EDGE_PRIVATE_IP:8443
+    insecure-skip-tls-verify: true
+  name: edge-cluster
+contexts:
+- context:
+    cluster: edge-cluster
+    user: edge-admin
+  name: edge-cluster
+current-context: edge-cluster
+users:
+- name: edge-admin
+EOF
+
+# Join edge cluster to Karmada
+sudo karmadactl --kubeconfig /etc/karmada/karmada-apiserver.config join edge-cluster \
+  --cluster-kubeconfig=/home/ubuntu/edge-config/config
+
+# Verify cluster registration
+sudo kubectl --kubeconfig /etc/karmada/karmada-apiserver.config get clusters
+```
+
+## 4. Test Multi-cluster Deployment
+
+### 4.1 Create Test Namespace and Policy
+```bash
+# Create namespace
+sudo kubectl --kubeconfig /etc/karmada/karmada-apiserver.config create namespace edge-test
+
+# Create PropagationPolicy
+cat <<EOF | sudo kubectl --kubeconfig /etc/karmada/karmada-apiserver.config apply -f -
+apiVersion: policy.karmada.io/v1alpha1
+kind: PropagationPolicy
+metadata:
+  name: edge-deployment-policy
+  namespace: edge-test
+spec:
+  resourceSelectors:
+    - apiVersion: apps/v1
+      kind: Deployment
+  placement:
+    clusterAffinity:
+      clusterNames:
+        - edge-cluster
+EOF
+```
+
+### 4.2 Deploy Test Application
+```bash
+cat <<EOF | sudo kubectl --kubeconfig /etc/karmada/karmada-apiserver.config apply -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-edge
+  namespace: edge-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-edge
+  template:
+    metadata:
+      labels:
+        app: nginx-edge
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+EOF
+```
+
+## Important Notes
+- Ensure all instances are in the same VPC for proper network connectivity
+- Keep the kubectl proxy running on the edge instance
+- For production environments, consider setting up proper security groups and network policies
+- Replace `EDGE_PRIVATE_IP` with your actual edge instance private IP
+
+## Troubleshooting
+1. If cluster shows "Unknown" status:
+   - Verify kubectl proxy is running on edge instance
+   - Check network connectivity between instances
+   - Verify security group settings
+
+2. If deployment fails:
+   - Check PropagationPolicy is correctly configured
+   - Verify namespace exists in both clusters
+   - Check Karmada controller logs
+
+## Next Steps
+- Set up monitoring
+- Configure network policies
+- Implement cross-cluster service discovery
+- Set up load balancing
+- Configure high availability
+
+## Maintenance
+Remember to maintain the kubectl proxy on the edge instance. Consider creating a systemd service for automatic restart:
+```bash
+cat <<EOF | sudo tee /etc/systemd/system/kubectl-proxy.service
+[Unit]
+Description=Kubectl Proxy Service
+After=network.target
+
+[Service]
+User=ubuntu
+ExecStart=/usr/local/bin/kubectl proxy --port=8443 --address='0.0.0.0' --accept-hosts='.*'
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo systemctl enable kubectl-proxy
+sudo systemctl start kubectl-proxy
+```
 
 #### Step 3: Retrieving Pod Details from Edge Device
 
