@@ -36,12 +36,11 @@ This guide provides step-by-step instructions for setting up Karmada with multip
 - AWS EC2 instances in the same VPC (for multi-cluster setup)
 
 ## Architecture Overview
-```
+
 
 
 ![Centralized-system](https://github.com/user-attachments/assets/97026bb0-d3c2-4cd0-9630-50c187b94549)
 
-```
 ## 1. Host Cluster Setup
 
 ### 1.1 Install Docker
