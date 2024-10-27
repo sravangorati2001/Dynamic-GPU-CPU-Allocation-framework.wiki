@@ -154,6 +154,10 @@ EOF
 sudo karmadactl --kubeconfig /etc/karmada/karmada-apiserver.config join edge-cluster \
   --cluster-kubeconfig=/home/ubuntu/edge-config/config
 
+This How it Joins all the clusters to Main System
+![image](https://github.com/user-attachments/assets/9ae5fd64-88e1-44b6-b9ce-7f7a73ee9064)
+
+
 # Verify cluster registration
 sudo kubectl --kubeconfig /etc/karmada/karmada-apiserver.config get clusters
 ```
