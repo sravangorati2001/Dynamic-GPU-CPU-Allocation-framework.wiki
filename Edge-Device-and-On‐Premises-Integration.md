@@ -92,7 +92,12 @@ curl -s https://raw.githubusercontent.com/karmada-io/karmada/master/hack/install
 ```bash
 # Start Minikube
 minikube start --kubernetes-version=v1.24.0 --driver=docker
+```
 
+![image](https://github.com/user-attachments/assets/c87eee71-22d7-4490-92de-1be5e2f30ec7)
+
+
+```
 # Initialize Karmada
 sudo karmadactl init --kubeconfig=$HOME/.kube/config
 ![image](https://github.com/user-attachments/assets/9d1c71c2-17fb-4e19-bcbb-c80013a64f88)
