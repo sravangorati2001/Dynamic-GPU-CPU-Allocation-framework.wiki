@@ -37,9 +37,10 @@ This guide provides step-by-step instructions for setting up Karmada with multip
 
 ## Architecture Overview
 
+![Centralized-system](https://github.com/user-attachments/assets/1a539eab-16fb-45a6-aab5-44d03648a1ee)
 
 
-![Centralized-system](https://github.com/user-attachments/assets/97026bb0-d3c2-4cd0-9630-50c187b94549)
+
 
 ## 1. Host Cluster Setup
 
