@@ -161,8 +161,9 @@ This How it Joins all the clusters to Main System
 # Verify cluster registration
 sudo kubectl --kubeconfig /etc/karmada/karmada-apiserver.config get clusters
 ```
-Minikube -> local device
-Edge Cluster -> Edge Device
+ - Minikube -> local device
+ - Edge Cluster -> Edge Device
+
 ![image](https://github.com/user-attachments/assets/4fc8ef14-f5ac-4fc8-b3cd-05d99ccb0ac0)
 
 
@@ -215,50 +216,7 @@ spec:
 EOF
 ```
 
-## Important Notes
-- Ensure all instances are in the same VPC for proper network connectivity
-- Keep the kubectl proxy running on the edge instance
-- For production environments, consider setting up proper security groups and network policies
-- Replace `EDGE_PRIVATE_IP` with your actual edge instance private IP
 
-## Troubleshooting
-1. If cluster shows "Unknown" status:
-   - Verify kubectl proxy is running on edge instance
-   - Check network connectivity between instances
-   - Verify security group settings
-
-2. If deployment fails:
-   - Check PropagationPolicy is correctly configured
-   - Verify namespace exists in both clusters
-   - Check Karmada controller logs
-
-## Next Steps
-- Set up monitoring
-- Configure network policies
-- Implement cross-cluster service discovery
-- Set up load balancing
-- Configure high availability
-
-## Maintenance
-Remember to maintain the kubectl proxy on the edge instance. Consider creating a systemd service for automatic restart:
-```bash
-cat <<EOF | sudo tee /etc/systemd/system/kubectl-proxy.service
-[Unit]
-Description=Kubectl Proxy Service
-After=network.target
-
-[Service]
-User=ubuntu
-ExecStart=/usr/local/bin/kubectl proxy --port=8443 --address='0.0.0.0' --accept-hosts='.*'
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-sudo systemctl enable kubectl-proxy
-sudo systemctl start kubectl-proxy
-```
 
 #### Step 3: Retrieving Pod Details from Edge Device
 
