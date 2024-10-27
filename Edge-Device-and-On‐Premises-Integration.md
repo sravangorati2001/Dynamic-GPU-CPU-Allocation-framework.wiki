@@ -100,9 +100,11 @@ minikube start --kubernetes-version=v1.24.0 --driver=docker
 ```
 # Initialize Karmada
 sudo karmadactl init --kubeconfig=$HOME/.kube/config
+```
+
 ![image](https://github.com/user-attachments/assets/9d1c71c2-17fb-4e19-bcbb-c80013a64f88)
 
-
+```
 # Join the main cluster to Karmada
 MEMBER_CLUSTER_NAME=$(cat ~/.kube/config | grep current-context | sed 's/: /\n/g'| sed '1d')
 sudo karmadactl --kubeconfig /etc/karmada/karmada-apiserver.config join ${MEMBER_CLUSTER_NAME} --cluster-kubeconfig=$HOME/.kube/config
