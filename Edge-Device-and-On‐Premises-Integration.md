@@ -228,6 +228,35 @@ Check deployment on Edge Device:
 ![image](https://github.com/user-attachments/assets/68c7a5c0-466e-4398-b8c6-dbb00302eb74)
 
 
+###References & Documentation
+   ## Official Documentation
+
+## Karmada Documentation
+
+> Main Documentation: https://karmada.io/docs/
+
+> Quick Start Guide: https://karmada.io/docs/quick-start/
+
+> Installation Guide: https://karmada.io/docs/installation/
+
+> Architecture Overview: https://karmada.io/docs/core-concepts/architecture/
+
+
+
+## Kubernetes Documentation
+
+> Minikube Documentation: https://minikube.sigs.k8s.io/docs/
+
+> kubectl Commands: https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands
+
+> Multi-cluster Concepts: https://kubernetes.io/docs/concepts/cluster-administration/federation/
+
+
+## Docker Documentation
+
+> Installation Guide: https://docs.docker.com/engine/install/ubuntu/
+
+> Post-installation Steps: https://docs.docker.com/engine/install/linux-postinstall/
 
 #### Step 3: Retrieving Pod Details from Edge Device
 
