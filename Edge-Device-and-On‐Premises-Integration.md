@@ -228,7 +228,7 @@ Check deployment on Edge Device:
 ![image](https://github.com/user-attachments/assets/68c7a5c0-466e-4398-b8c6-dbb00302eb74)
 
 
-###References & Documentation
+### References & Documentation
 
 ## Karmada Documentation
 
