@@ -229,7 +229,6 @@ Check deployment on Edge Device:
 
 
 ###References & Documentation
-   ## Official Documentation
 
 ## Karmada Documentation
 
