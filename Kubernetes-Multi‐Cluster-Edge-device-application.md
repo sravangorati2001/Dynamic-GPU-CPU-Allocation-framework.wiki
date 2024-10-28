@@ -1,5 +1,9 @@
 ## Overview
 
+1. Set up a centralized system with Karmada to control multi-cluster deployments.
+2. Connected on-premise clusters and edge clusters to the Karmada control plane.
+3. Created, deployed, and managed services across all clusters from the central system.
+4. Integrated a UI for real-time visualization of clusters and pods deployed per service.
 
 
 
