@@ -1,15 +1,7 @@
-#### Overview
+## Overview
 
 
 
-# Karmada Multi-cluster Management Setup Guide
-
-This guide provides step-by-step instructions for setting up Karmada with multiple Kubernetes clusters, including edge cluster integration.
-
-## Prerequisites
-- Ubuntu Linux system (tested on Ubuntu 24.04)
-- Sufficient permissions to install system packages
-- AWS EC2 instances in the same VPC (for multi-cluster setup)
 
 ## Architecture Overview
 
