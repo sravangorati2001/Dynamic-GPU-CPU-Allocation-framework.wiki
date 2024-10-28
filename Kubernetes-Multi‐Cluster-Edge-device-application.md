@@ -238,7 +238,7 @@ Check deployment on Edge Device:
 
 > Post-installation Steps: https://docs.docker.com/engine/install/linux-postinstall/
 
-## Next working on Centralized Web UI for all the clusters to create, deploy and manage services
+## Next : still working on Centralized Web UI for all the clusters to create, deploy and manage services
 
 #### Step 3: Retrieving Pod Details from Edge Device
 
