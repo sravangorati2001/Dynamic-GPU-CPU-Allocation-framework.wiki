@@ -238,6 +238,8 @@ Check deployment on Edge Device:
 
 > Post-installation Steps: https://docs.docker.com/engine/install/linux-postinstall/
 
+## Next working on Centralized Web UI for all the clusters to create, deploy and manage services
+
 #### Step 3: Retrieving Pod Details from Edge Device
 
 1.  **Select "Edge Device" in UI:** In the frontend UI on the on-premises system, I selected "Edge Device" from the dropdown. This sends a request to the backend to fetch pod details from the `edge-device` namespace on the edge device.
