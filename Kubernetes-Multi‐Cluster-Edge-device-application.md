@@ -150,7 +150,7 @@ This How it Joins all the clusters to the Main System
 ![image](https://github.com/user-attachments/assets/9ae5fd64-88e1-44b6-b9ce-7f7a73ee9064)
 
 
-**Make sure all services are running **
+** Make sure all services are running **
 
 ![image](https://github.com/user-attachments/assets/5cdf4d2b-63cf-4123-a294-b622050c0e4c)
 
