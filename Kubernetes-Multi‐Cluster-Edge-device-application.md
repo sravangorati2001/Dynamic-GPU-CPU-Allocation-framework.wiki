@@ -111,12 +111,14 @@ kubectl proxy --port=8443 --address='0.0.0.0' --accept-hosts='.*' &
 ```bash
 # Create edge cluster config
 mkdir -p ~/edge-config
+
+# replace EDGE_DEVICE_IP
 cat <<EOF > ~/edge-config/config
 apiVersion: v1
 kind: Config
 clusters:
 - cluster:
-    server: http://EDGE_PRIVATE_IP:8443
+    server: http://EDGE_DEVICE_IP:8443
     insecure-skip-tls-verify: true
   name: edge-cluster
 contexts:
