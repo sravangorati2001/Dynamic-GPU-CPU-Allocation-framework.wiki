@@ -140,15 +140,14 @@ sudo karmadactl --kubeconfig /etc/karmada/karmada-apiserver.config join edge-clu
 # Verify cluster registration
 sudo kubectl --kubeconfig /etc/karmada/karmada-apiserver.config get clusters
 ```
- This How it Joins all the clusters to Main System
+This How it Joins all the clusters to the Main System
+
+**All the Cluster:**
 
 ![image](https://github.com/user-attachments/assets/9ae5fd64-88e1-44b6-b9ce-7f7a73ee9064)
 
 
- - Minikube -> local device
- - Edge Cluster -> Edge Device
 
-![image](https://github.com/user-attachments/assets/4fc8ef14-f5ac-4fc8-b3cd-05d99ccb0ac0)
 
 
 ## 4. Test Multi-cluster Deployment
