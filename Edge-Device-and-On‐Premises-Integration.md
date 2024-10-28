@@ -142,7 +142,7 @@ sudo kubectl --kubeconfig /etc/karmada/karmada-apiserver.config get clusters
 ```
 This How it Joins all the clusters to the Main System
 
-**All the Cluster:**
+**All the Clusters:**
 
 ![image](https://github.com/user-attachments/assets/9ae5fd64-88e1-44b6-b9ce-7f7a73ee9064)
 
