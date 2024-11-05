@@ -17,7 +17,12 @@ On the local system, "Cluster-1" and "Cluster-2" are established, each containin
 
 ## Application:
 
+* This is the dashboard to list all the clusters and to see the status.
+
 ![image](https://github.com/user-attachments/assets/8b3b24c7-3c00-4661-9f6d-2903d7c319ec)
+
+
+* This is the page to see all the deployments in each cluster 
 
 ![image](https://github.com/user-attachments/assets/849660a8-a1ba-4fa9-a691-e11effab028b)
 
