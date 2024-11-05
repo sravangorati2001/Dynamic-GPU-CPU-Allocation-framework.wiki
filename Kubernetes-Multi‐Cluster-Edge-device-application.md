@@ -15,6 +15,14 @@ The architecture of this system consists of multiple clusters deployed across bo
 
 On the local system, "Cluster-1" and "Cluster-2" are established, each containing multiple pods (individual units of deployment within a cluster). "Cluster-1" hosts two pods (Pod1 and Pod2), while "Cluster-2" contains a single pod (Pod1). On the edge device, the system includes both the "Edge-Cluster" and a second instance of "Cluster-2," each with one pod. This setup allows the centralized system to deploy, manage, and monitor services across all clusters, leveraging the advantages of both local and edge resources for flexible, distributed computing.
 
+## Application:
+
+![image](https://github.com/user-attachments/assets/8b3b24c7-3c00-4661-9f6d-2903d7c319ec)
+
+![image](https://github.com/user-attachments/assets/849660a8-a1ba-4fa9-a691-e11effab028b)
+
+
+
 ## 1. Host Cluster Setup
 
 ### 1.1 Install Docker
