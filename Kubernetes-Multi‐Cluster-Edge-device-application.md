@@ -1,6 +1,6 @@
 ## Overview
 
-In my research project, I implemented a distributed system composed of multiple clusters on both local and edge devices, then centralized them using Karmada, an open-source tool designed for managing multi-cluster Kubernetes environments. My approach involved setting up clusters on local devices, which are easier to control and monitor, and edge devices, which are closer to data sources and provide faster response times for specific services. By using Karmada, I was able to coordinate and manage all clusters centrally, creating a unified system that reduces the complexity of working with individual clusters and simplifies scaling and resource allocation across various devices.
+In this research project, I implemented a distributed system composed of multiple clusters on both local and edge devices, then centralized them using Karmada, an open-source tool designed for managing multi-cluster Kubernetes environments. My approach involved setting up clusters on local devices, which are easier to control and monitor, and edge devices, which are closer to data sources and provide faster response times for specific services. By using Karmada, I was able to coordinate and manage all clusters centrally, creating a unified system that reduces the complexity of working with individual clusters and simplifies scaling and resource allocation across various devices.
 
 For usability, I developed an integrated user interface (UI) that allows users to choose a target cluster for service deployment with a few clicks, bypassing the need to individually configure each cluster. This UI also includes a cluster-selection option, enabling users to pick specific clusters for specialized tasks, maximizing flexibility. Additionally, I created a dashboard to display the status of each cluster, including the services deployed and their performance
 
@@ -11,7 +11,9 @@ For usability, I developed an integrated user interface (UI) that allows users t
 ![Centralized-system](https://github.com/user-attachments/assets/1a539eab-16fb-45a6-aab5-44d03648a1ee)
 
 
+The architecture of this system consists of multiple clusters deployed across both local and edge devices. These clusters are categorized into "Cluster-1," "Cluster-2," and "Edge-Cluster." The central component of the architecture is a centralized management system (using Karmada), which allows unified control and coordination of the clusters, regardless of their location.
 
+On the local system, "Cluster-1" and "Cluster-2" are established, each containing multiple pods (individual units of deployment within a cluster). "Cluster-1" hosts two pods (Pod1 and Pod2), while "Cluster-2" contains a single pod (Pod1). On the edge device, the system includes both the "Edge-Cluster" and a second instance of "Cluster-2," each with one pod. This setup allows the centralized system to deploy, manage, and monitor services across all clusters, leveraging the advantages of both local and edge resources for flexible, distributed computing.
 
 ## 1. Host Cluster Setup
 
