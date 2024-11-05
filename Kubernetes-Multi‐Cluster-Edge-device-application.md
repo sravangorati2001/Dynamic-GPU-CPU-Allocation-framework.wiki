@@ -2,7 +2,7 @@
 
 In this research project, I implemented a distributed system composed of multiple clusters on both local and edge devices, then centralized them using Karmada, an open-source tool designed for managing multi-cluster Kubernetes environments. My approach involved setting up clusters on local devices, which are easier to control and monitor, and edge devices, which are closer to data sources and provide faster response times for specific services. By using Karmada, I was able to coordinate and manage all clusters centrally, creating a unified system that reduces the complexity of working with individual clusters and simplifies scaling and resource allocation across various devices.
 
-For usability, I developed an integrated user interface (UI) that allows users to choose a target cluster for service deployment with a few clicks, bypassing the need to individually configure each cluster. This UI also includes a cluster-selection option, enabling users to pick specific clusters for specialized tasks, maximizing flexibility. Additionally, I created a dashboard to display the status of each cluster, including the services deployed and their performance
+For usability, I developed an integrated user interface (UI) that allows users to choose a target cluster for service deployment with a few clicks, bypassing the need to individually configure each cluster. This UI also includes a cluster-selection option, enabling users to pick specific clusters for specialized tasks, maximizing flexibility. Additionally, I created a dashboard to display the status of each cluster, including the services deployed and their status.
 
 
 
