@@ -1,9 +1,8 @@
 ## Overview
 
-1. Set up a centralized system with Karmada to control multi-cluster deployments.
-2. Connected on-premise clusters and edge clusters to the Karmada control plane.
-3. Created, deployed, and managed services across all clusters from the central system.
-4. Integrated a UI for real-time visualization of clusters and pods deployed per service. (Still working on this)
+In this project, I set up multiple clusters, some on a local device and others on edge devices (remote devices located close to data sources). I used a tool called Karmada to bring all these clusters together into one centralized system. This setup lets me manage all clusters as a single unit, even though they are spread across different devices. I can coordinate the clusters easily and deploy specific services (or applications) to whichever cluster I choose.
+
+To make the system more user-friendly, I built a simple interface where users can select a cluster to deploy a service directly from the UI, avoiding the need to access each cluster manually. I also developed a dashboard that shows a summary of each cluster, displaying the services running on each one. This dashboard helps users quickly monitor the status of all clusters in one place, making it easier to manage deployments and track service health across the system.
 
 
 
