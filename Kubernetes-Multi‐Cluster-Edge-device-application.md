@@ -1,8 +1,8 @@
 ## Overview
 
-In this project, I set up multiple clusters, some on a local device and others on edge devices (remote devices located close to data sources). I used a tool called Karmada to bring all these clusters together into one centralized system. This setup lets me manage all clusters as a single unit, even though they are spread across different devices. I can coordinate the clusters easily and deploy specific services (or applications) to whichever cluster I choose.
+In my research project, I implemented a distributed system composed of multiple clusters on both local and edge devices, then centralized them using Karmada, an open-source tool designed for managing multi-cluster Kubernetes environments. My approach involved setting up clusters on local devices, which are easier to control and monitor, and edge devices, which are closer to data sources and provide faster response times for specific services. By using Karmada, I was able to coordinate and manage all clusters centrally, creating a unified system that reduces the complexity of working with individual clusters and simplifies scaling and resource allocation across various devices.
 
-To make the system more user-friendly, I built a simple interface where users can select a cluster to deploy a service directly from the UI, avoiding the need to access each cluster manually. I also developed a dashboard that shows a summary of each cluster, displaying the services running on each one. This dashboard helps users quickly monitor the status of all clusters in one place, making it easier to manage deployments and track service health across the system.
+For usability, I developed an integrated user interface (UI) that allows users to choose a target cluster for service deployment with a few clicks, bypassing the need to individually configure each cluster. This UI also includes a cluster-selection option, enabling users to pick specific clusters for specialized tasks, maximizing flexibility. Additionally, I created a dashboard to display the status of each cluster, including the services deployed and their performance
 
 
 
