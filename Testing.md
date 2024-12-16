@@ -29,6 +29,8 @@ The function takes a log string and extracts the token using predefined logic.
 The test cases include scenarios for valid tokens, missing tokens, and empty logs.
 Assertions: Compares the extracted token with the expected token for each test case.
 
+![image](https://github.com/user-attachments/assets/4f72c4ad-f559-40f2-a70b-303313af834b)
+
 
 **2. TestWaitForPodDeletion**
 Purpose: Tests the logic for polling a Kubernetes Pod to verify its deletion.
@@ -39,6 +41,9 @@ Assertions:
 Confirms that the polling logic correctly identifies when the Pod is deleted.
 Ensures no unexpected errors occur during polling.
 
+![image](https://github.com/user-attachments/assets/b5f96a0e-1012-4d68-973c-b365c45c6ff9)
+
+
 **3. TestIsOnPremises**
 Purpose: Tests the isOnPremises function, which determines if a Pod is running on-premises based on its labels.
 How It Works:
@@ -46,12 +51,18 @@ The function checks the Pod's location label for the value on-premises.
 The test cases cover Pods with different labels and missing labels.
 Assertions: Verifies that the function correctly identifies Pods as on-premises or not.
 
+![image](https://github.com/user-attachments/assets/a753a4c5-cc7c-4d82-a43a-3af677cac131)
+
+
 **4. TestIsEdgeDevice**
 Purpose: Tests the isEdgeDevice function, which determines if a Pod is running on an edge device based on its labels.
 How It Works:
 Similar to isOnPremises, but the function checks for the location label value edge.
 The test cases cover Pods with different labels and missing labels.
 Assertions: Verifies that the function correctly identifies Pods as edge devices or not.
+
+![image](https://github.com/user-attachments/assets/8c00c372-a324-47c3-8cf2-62e49b0a6522)
+
 
 
 **Run tests:**
